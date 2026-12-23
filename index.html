@@ -1,0 +1,2835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="一圈又一圈：湖北省襄阳市 1982—2022 年四十一年的卫星年轮故事化时空可视化网页" />
+  <title>一圈又一圈：襄阳四十一年的卫星年轮（1982—2022）</title>
+  <style>
+    :root {
+      --bg-page: #F6F8F7;
+      --bg-alt: #FFFFFF;
+      --bg-subtle: #EDF2EF;
+      --bg-dark: #071912;
+      --ink: #131D18;
+      --ink-muted: #4D5D56;
+      --ink-subtle: #788881;
+      --ink-light: #F2F7F4;
+      --ink-light-muted: rgba(235, 245, 240, 0.78);
+      --hairline: #DDE5E0;
+      --hairline-strong: #C5D2CB;
+      --forest: #176B45;
+      --forest-bright: #34D399;
+      --forest-soft: rgba(23, 107, 69, 0.10);
+      --river: #237A7B;
+      --accent: #C85D37;
+      --accent-soft: rgba(200, 93, 55, 0.10);
+      --amber: #D97706;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 999px;
+      --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --max-w: 1060px;
+      --text-w: 720px;
+    }
+
+    body.cb-mode {
+      --forest: #0072B2;
+      --forest-bright: #38BDF8;
+      --forest-soft: rgba(0, 114, 178, 0.11);
+      --river: #2B8CBE;
+      --accent: #D55E00;
+      --accent-soft: rgba(213, 94, 0, 0.12);
+      --amber: #E69F00;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      max-width: 100%;
+      background: var(--bg-page);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 15.5px;
+      line-height: 1.82;
+      background: var(--bg-page);
+      color: var(--ink);
+      overflow-x: clip;
+      max-width: 100%;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--forest);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 2500;
+      background: var(--ink);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-size: 13.5px;
+    }
+    .skip-link:focus {
+      top: 14px;
+    }
+
+    /* 顶部极细进度线 */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2.5px;
+      z-index: 1600;
+      background: transparent;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--forest-bright), var(--forest));
+      transition: width 0.08s linear;
+    }
+
+    /* 极简顶栏：首屏深绿透明，进入正文后平滑切换为清透冷灰白 */
+    .top-nav {
+      position: fixed;
+      top: 2.5px;
+      left: 0;
+      right: 0;
+      z-index: 1400;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 32px;
+      background: rgba(6, 24, 17, 0.42);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--ink-light);
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+    .top-nav.light {
+      background: rgba(246, 248, 247, 0.90);
+      color: var(--ink);
+      border-bottom-color: var(--hairline);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+      font-size: 13.5px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-ring {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      color: inherit;
+      text-decoration: none;
+      opacity: 0.70;
+      transition: opacity 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      opacity: 1;
+      background: rgba(52, 211, 153, 0.16);
+    }
+    .top-nav.light .nav-links a:hover,
+    .top-nav.light .nav-links a.active {
+      background: var(--forest-soft);
+      color: var(--forest);
+      font-weight: 600;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font-size: 12.5px;
+      opacity: 0.85;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .pill-btn:hover {
+      opacity: 1;
+    }
+    .pill-btn[aria-pressed="true"] {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #fff;
+      opacity: 1;
+    }
+    .pill-btn:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--forest);
+      outline-offset: 2px;
+    }
+
+    /* 极薄贴底步进条（随明暗切换，清爽克制不遮挡内容） */
+    .bottom-stepper {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 16px;
+      background: rgba(6, 24, 17, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+    .bottom-stepper.light {
+      background: rgba(246, 248, 247, 0.92);
+      border-top-color: var(--hairline);
+    }
+    .step-item {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      color: rgba(235, 245, 240, 0.62);
+      text-decoration: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .bottom-stepper.light .step-item {
+      color: var(--ink-subtle);
+    }
+    .step-item.active {
+      background: rgba(52, 211, 153, 0.22);
+      color: #F4FFF9;
+      font-weight: 600;
+    }
+    .bottom-stepper.light .step-item.active {
+      background: var(--forest-soft);
+      color: var(--forest);
+    }
+    .step-arrow {
+      font-size: 10px;
+      opacity: 0.35;
+      color: #fff;
+      user-select: none;
+    }
+    .bottom-stepper.light .step-arrow {
+      color: var(--ink-subtle);
+    }
+
+    /* ==================== 第一页（序）：深绿 Sentinel-2 汉江卫星全屏底幕，无外围大框 ==================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding: 86px 24px 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--ink-light);
+      overflow: hidden;
+      background: #061A12;
+    }
+    .hero-sat-bg {
+      position: absolute;
+      inset: 0;
+      background: url("assets/sat_hanjiang_zoom.jpg") center / cover no-repeat;
+      filter: saturate(1.15) brightness(0.62) contrast(1.06);
+      transform: scale(1.02);
+      z-index: 0;
+    }
+    .hero-sat-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 50% 46%, rgba(5, 25, 17, 0.68) 0%, rgba(5, 25, 17, 0.32) 55%, rgba(4, 18, 13, 0.72) 100%),
+        linear-gradient(180deg, rgba(4, 18, 13, 0.45) 0%, transparent 25%, rgba(4, 18, 13, 0.75) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--forest-bright);
+      margin-bottom: 14px;
+    }
+
+    /* 圆形年轮光圈直接悬浮在深绿卫星图上 */
+    .aperture-stage {
+      position: relative;
+      width: min(410px, 80vw);
+      height: min(410px, 80vw);
+      margin: 0 auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .aperture-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .aperture-ring-orbit {
+      transform-origin: 250px 250px;
+      animation: slowSpin 72s linear infinite;
+    }
+    .aperture-ring-orbit-rev {
+      transform-origin: 250px 250px;
+      animation: slowSpinRev 110s linear infinite;
+    }
+    @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes slowSpinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+    .aperture-photo-wrap {
+      position: relative;
+      width: 64%;
+      height: 64%;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1.5px rgba(255, 255, 255, 0.32),
+        0 24px 64px rgba(0, 0, 0, 0.58);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .aperture-stage:hover .aperture-photo-wrap {
+      transform: scale(1.028);
+    }
+    .aperture-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      transform: scale(1.05);
+    }
+    .aperture-photo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 44%, transparent 50%, rgba(4, 20, 14, 0.58) 100%);
+      pointer-events: none;
+    }
+    .aperture-hud {
+      position: absolute;
+      bottom: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(5, 20, 14, 0.78);
+      backdrop-filter: blur(8px);
+      min-width: 132px;
+    }
+    .aperture-hud-year {
+      font-family: var(--mono);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+    }
+    .aperture-hud-val {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--forest-bright);
+    }
+
+    .hero-title {
+      font-size: clamp(27px, 3.6vw, 44px);
+      font-weight: 700;
+      line-height: 1.26;
+      letter-spacing: 0.02em;
+      margin: 0 0 12px;
+      color: #FFFFFF;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    }
+    .hero-title .accent-word {
+      color: var(--forest-bright);
+    }
+    .hero-lead {
+      font-size: clamp(16px, 1.85vw, 19.5px);
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--ink-light-muted);
+      max-width: 780px;
+      margin: 0 auto 22px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+    }
+    .hero-lead strong {
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .ring-player {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 11px;
+      padding: 6px 14px 6px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(6, 24, 17, 0.62);
+      backdrop-filter: blur(12px);
+      margin-bottom: 24px;
+    }
+    .play-ring-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--forest-bright);
+      color: #051A12;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.15s, filter 0.2s;
+    }
+    .play-ring-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .ring-scrubber {
+      width: 148px;
+      accent-color: var(--forest-bright);
+      cursor: pointer;
+    }
+    .ring-caption {
+      font-size: 12px;
+      color: var(--ink-light-muted);
+      min-width: 118px;
+      text-align: left;
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(235, 245, 240, 0.72);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+    .scroll-cue:hover {
+      color: #fff;
+    }
+
+    /* ==================== 正文：清透冷灰白无框画廊长卷（1px 细线 + 舒展留白） ==================== */
+    .gallery-section {
+      padding: 88px 28px;
+      background: var(--bg-page);
+      border-top: 1px solid var(--hairline);
+    }
+    .gallery-section.white-band {
+      background: var(--bg-alt);
+    }
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    /* 彻底无框的杂志级章节抬头 */
+    .chapter-head {
+      max-width: var(--text-w);
+      margin: 0 0 44px;
+    }
+    .chapter-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--forest);
+      font-weight: 600;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .chapter-title {
+      font-size: clamp(26px, 3.1vw, 36px);
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+    .chapter-intro {
+      font-size: 16px;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 极细水平分割线 */
+    .hairline-rule {
+      border: none;
+      border-top: 1px solid var(--hairline);
+      margin: 48px 0;
+    }
+
+    /* ==================== 起：无角标三景 Sentinel-2 卫星展板 ==================== */
+    .sat-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 52px;
+    }
+    .sat-tile {
+      margin: 0;
+    }
+    .sat-tile-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: #0F2019;
+    }
+    .sat-tile-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.75s ease;
+    }
+    .sat-tile:hover .sat-tile-media img {
+      transform: scale(1.04);
+    }
+    /* 克制的 TESSERA 光谱扫过微纹（不遮挡主体、无贴角文字） */
+    .sat-spectral-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 62%;
+      width: 18%;
+      background: linear-gradient(
+        180deg,
+        rgba(52, 211, 153, 0.34),
+        rgba(45, 212, 191, 0.28),
+        rgba(245, 158, 11, 0.22),
+        rgba(34, 197, 94, 0.36)
+      );
+      border-left: 1px solid rgba(255, 255, 255, 0.55);
+      border-right: 1px solid rgba(255, 255, 255, 0.55);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .sat-tile-meta {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--forest);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .sat-tile h3 {
+      font-size: 16.5px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+    .sat-tile p {
+      margin: 0;
+      font-size: 13.8px;
+      line-height: 1.68;
+      color: var(--ink-muted);
+    }
+
+    /* 起：无外框双栏叙事 + 极简双圆 NDVI 原理器 */
+    .origin-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: start;
+      padding-top: 40px;
+      border-top: 1px solid var(--hairline);
+    }
+    .place-photo-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .circular-vignette {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .circular-vignette img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .place-photo-meta h3 {
+      font-size: 19px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+    .place-photo-meta p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+    .prose p {
+      margin: 0 0 15px;
+      color: var(--ink-muted);
+    }
+    .prose strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .ndvi-lab-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .ndvi-lab-header h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+    }
+    .ndvi-formula {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-subtle);
+      white-space: nowrap;
+    }
+    .ndvi-svg-box {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      padding: 10px 4px;
+      margin-bottom: 14px;
+    }
+    .ndvi-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-subtle);
+      margin-bottom: 16px;
+    }
+    .ndvi-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--forest);
+    }
+    .caution-note {
+      padding: 12px 0 12px 16px;
+      border-left: 2.5px solid var(--accent);
+      font-size: 13.8px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+    .caution-note strong {
+      color: var(--ink);
+    }
+
+    /* 极简 KPI 横向数字条（用 1px 细线分隔，零圆角盒子） */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      margin-top: 52px;
+      padding-top: 32px;
+      border-top: 1px solid var(--hairline);
+    }
+    .kpi-item {
+      padding-left: 16px;
+      border-left: 1px solid var(--hairline-strong);
+    }
+    .kpi-item:first-child {
+      padding-left: 0;
+      border-left: none;
+    }
+    .kpi-label {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-subtle);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+    .kpi-value.warm {
+      color: var(--accent);
+    }
+    .kpi-sub {
+      font-size: 12.8px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* ==================== 图表与控件（无厚重外框，融进页面） ==================== */
+    .viz-block {
+      margin-bottom: 40px;
+    }
+    .viz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .viz-title-wrap h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0 0 5px;
+      color: var(--ink);
+    }
+    .viz-takeaway {
+      margin: 0;
+      font-size: 14.3px;
+      color: var(--ink-muted);
+    }
+    .viz-takeaway strong {
+      color: var(--forest);
+      font-weight: 600;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .seg-btn {
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline-strong);
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12.8px;
+      transition: all 0.18s ease;
+    }
+    .seg-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .seg-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+      font-weight: 500;
+    }
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline-strong);
+      background: transparent;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .toggle-chip.active {
+      border-color: var(--forest);
+      background: var(--forest-soft);
+      color: var(--forest);
+      font-weight: 600;
+    }
+    .chart-box {
+      width: 100%;
+      height: 410px;
+    }
+    .chart-box.tall {
+      height: 430px;
+    }
+    .chart-box.compact {
+      height: 325px;
+    }
+    .viz-caption {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      font-size: 12.2px;
+      color: var(--ink-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* 里程碑年份细线横条 */
+    .milestone-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+    }
+    .mile-btn {
+      text-align: left;
+      padding: 10px 10px 10px 12px;
+      border: none;
+      border-left: 2px solid var(--hairline-strong);
+      background: transparent;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .mile-btn:hover,
+    .mile-btn.active {
+      border-left-color: var(--forest);
+      background: var(--bg-subtle);
+    }
+    .mile-year {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--forest);
+    }
+    .mile-tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 2px 0;
+    }
+    .mile-note {
+      font-size: 11.6px;
+      color: var(--ink-subtle);
+      line-height: 1.5;
+    }
+
+    /* 悬念转折带（无框大字居中 + 上下极细分割线） */
+    .question-band {
+      max-width: 780px;
+      margin: 56px auto 0;
+      padding: 40px 16px;
+      border-top: 1px solid var(--hairline-strong);
+      border-bottom: 1px solid var(--hairline-strong);
+      text-align: center;
+    }
+    .question-band .q-label {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .question-band blockquote {
+      font-size: clamp(23px, 3vw, 32px);
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    .question-band p {
+      font-size: 14.8px;
+      color: var(--ink-muted);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* ==================== 转：零外框融合地图对比（无贴角悬浮标） ==================== */
+    .compare-stage {
+      position: relative;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      aspect-ratio: 1600 / 1150;
+      overflow: hidden;
+      background: var(--bg-page);
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+    }
+    .compare-stage.loupe-mode {
+      cursor: crosshair;
+    }
+    .compare-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .compare-top {
+      clip-path: inset(0 50% 0 0);
+      will-change: clip-path;
+    }
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1.8px;
+      background: var(--ink);
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 6;
+    }
+    .compare-handle {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid #FFFFFF;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+      z-index: 7;
+      pointer-events: none;
+    }
+    .loupe-ring {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1.5px var(--forest), 0 10px 28px rgba(0, 0, 0, 0.28);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 8;
+      display: none;
+    }
+    .compare-stage.loupe-mode .compare-divider,
+    .compare-stage.loupe-mode .compare-handle {
+      display: none;
+    }
+    .compare-stage.loupe-mode .loupe-ring {
+      display: block;
+    }
+
+    .compare-bar {
+      max-width: 920px;
+      margin: 12px auto 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .compare-status-text {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .compare-range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 220px;
+      font-size: 12.8px;
+      color: var(--ink-subtle);
+    }
+    .compare-range-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--forest);
+    }
+
+    .pause-quote {
+      max-width: 920px;
+      margin: 44px auto;
+      padding: 18px 0 18px 24px;
+      border-left: 3px solid var(--forest);
+      font-size: clamp(19px, 2.2vw, 24px);
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .pause-quote span {
+      display: block;
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .spatial-grid {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 44px;
+      align-items: start;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+    }
+    .county-spotlight {
+      margin-top: 16px;
+      padding: 16px 0 0;
+      border-top: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+    .county-spotlight h4 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .county-spotlight p {
+      margin: 0;
+      font-size: 13.2px;
+      color: var(--ink-muted);
+    }
+    .county-mini-stats {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .mini-stat {
+      text-align: center;
+      min-width: 60px;
+    }
+    .mini-stat strong {
+      display: block;
+      font-size: 16px;
+      color: var(--forest);
+    }
+    .mini-stat span {
+      font-size: 11.5px;
+      color: var(--ink-subtle);
+    }
+
+    .trend-map-img {
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .deep-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+    }
+
+    /* ==================== 合：极简三栏结论 + 四道科学边界 ==================== */
+    .conclusion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-bottom: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--hairline);
+    }
+    .conclusion-card {
+      padding-right: 8px;
+    }
+    .concl-icon {
+      width: 38px;
+      height: 38px;
+      margin-bottom: 14px;
+    }
+    .conclusion-card h3 {
+      font-size: 19px;
+      font-weight: 600;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .conclusion-card p {
+      margin: 0;
+      font-size: 14.3px;
+      color: var(--ink-muted);
+      line-height: 1.75;
+    }
+
+    .limits-block {
+      padding-top: 36px;
+      border-top: 1px solid var(--hairline);
+    }
+    .limits-block h3 {
+      font-size: 19px;
+      font-weight: 600;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+    .limits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px 36px;
+    }
+    .limit-item {
+      font-size: 13.8px;
+      color: var(--ink-muted);
+      padding-left: 16px;
+      border-left: 2px solid var(--hairline-strong);
+    }
+    .limit-item strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    /* ==================== 尾声：回归保康林海暗夜卫星回扣（无硬框） ==================== */
+    .outro-band {
+      position: relative;
+      padding: 96px 24px 84px;
+      text-align: center;
+      color: var(--ink-light);
+      overflow: hidden;
+      background: #061811;
+    }
+    .outro-sat-bg {
+      position: absolute;
+      inset: 0;
+      background: url("assets/sat_baokang_forest.jpg") center / cover no-repeat;
+      filter: saturate(1.1) brightness(0.45) contrast(1.06);
+      z-index: 0;
+    }
+    .outro-sat-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(circle at 50% 45%, rgba(6, 26, 18, 0.56) 0%, rgba(5, 18, 13, 0.88) 80%);
+    }
+    .outro-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+    .outro-ring {
+      width: 102px;
+      height: 102px;
+      margin: 0 auto 22px;
+    }
+    .outro-quote {
+      font-size: clamp(24px, 3.4vw, 36px);
+      font-weight: 700;
+      line-height: 1.38;
+      margin: 0 auto 14px;
+      color: #FFFFFF;
+    }
+    .outro-sub {
+      font-size: 15px;
+      color: var(--ink-light-muted);
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+
+    /* 页脚 */
+    footer {
+      background: #0B1511;
+      color: #93A89E;
+      padding: 40px 28px 72px;
+      font-size: 12.8px;
+      line-height: 1.8;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+    }
+    footer h4 {
+      color: #ECF5F0;
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    footer a {
+      color: var(--forest-bright);
+    }
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--forest-bright);
+    }
+
+    /* ==================== 响应式（严格保证 390px 手机端零横向滚动） ==================== */
+    @media (max-width: 960px) {
+      .origin-grid,
+      .spatial-grid,
+      .deep-grid,
+      .sat-strip-grid,
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .kpi-item:nth-child(odd) {
+        padding-left: 0;
+        border-left: none;
+      }
+      .milestone-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .conclusion-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-nav {
+        padding: 10px 14px;
+      }
+      .bottom-stepper {
+        display: none;
+      }
+      .hero {
+        padding: 72px 14px 44px;
+        min-height: auto;
+      }
+      .hero-kicker {
+        font-size: 10px;
+        letter-spacing: 0.12em;
+      }
+      .hero-title {
+        font-size: 24px;
+      }
+      .hero-lead {
+        font-size: 15px;
+      }
+      .aperture-stage {
+        width: min(286px, 80vw);
+        height: min(286px, 80vw);
+      }
+      .aperture-hud {
+        min-width: 116px;
+        padding: 4px 10px;
+      }
+      .ring-player {
+        width: 100%;
+        border-radius: var(--radius-md);
+        padding: 10px;
+      }
+      .ring-scrubber {
+        width: 118px;
+      }
+      .gallery-section {
+        padding: 54px 16px;
+      }
+      .place-photo-row {
+        flex-direction: column;
+        text-align: center;
+      }
+      .kpi-value {
+        font-size: 24px;
+      }
+      .milestone-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .limits-grid {
+        grid-template-columns: 1fr;
+      }
+      .chart-box {
+        height: 315px;
+      }
+      .chart-box.tall {
+        height: 350px;
+      }
+      .county-spotlight {
+        grid-template-columns: 1fr;
+      }
+      .loupe-ring {
+        width: 150px;
+        height: 150px;
+      }
+      footer {
+        padding: 32px 16px 40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- 极简顶栏（无冗余边缘小胶囊） -->
+  <header class="top-nav" id="topNav">
+    <a class="brand" href="#sec-preface" aria-label="返回首屏">
+      <svg class="brand-ring" viewBox="0 0 28 28" aria-hidden="true">
+        <circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6" />
+        <circle cx="14" cy="14" r="6.5" fill="none" stroke="#34D399" stroke-width="2" stroke-dasharray="28 14" />
+        <circle cx="14" cy="14" r="2.2" fill="#34D399" />
+      </svg>
+      <span>襄阳 · 四十一环</span>
+    </a>
+    <nav aria-label="故事章节导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#sec-preface" class="active">序 · 光圈</a></li>
+        <li><a href="#sec-origin">起 · 叶面</a></li>
+        <li><a href="#sec-curve">承 · 曲线</a></li>
+        <li><a href="#sec-spatial">转 · 差异</a></li>
+        <li><a href="#sec-drivers">深读 · 驱动</a></li>
+        <li><a href="#sec-closing">合 · 追问</a></li>
+      </ul>
+    </nav>
+    <button class="pill-btn" id="cbToggle" type="button" aria-pressed="false" title="切换至红绿色盲友好配色">
+      <span>色觉友好</span>
+    </button>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== 序：第一页深绿汉江卫星底幕 + 无框圆形年轮光圈 ==================== -->
+    <section class="hero" id="sec-preface" aria-label="序幕：襄阳四十一年卫星年轮">
+      <div class="hero-sat-bg" aria-hidden="true"></div>
+      <div class="hero-sat-veil" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-kicker">HUBEI XIANGYANG · 1982 — 2022 · 41 RINGS</div>
+
+        <div class="aperture-stage" id="apertureStage" aria-label="襄阳四十一周年同心年轮光圈可视化">
+          <svg class="aperture-svg" id="apertureSvg" viewBox="0 0 500 500" role="img" aria-label="1982至2022年襄阳NDVI同心圆环年轮图"></svg>
+          <div class="aperture-photo-wrap" id="aperturePhotoWrap">
+            <img src="assets/hero.jpg" alt="傍晚霞光中的襄阳汉江与古城墙实景照片" />
+            <div class="aperture-hud" aria-live="polite">
+              <div class="aperture-hud-year" id="hudYear">2022 年</div>
+              <div class="aperture-hud-val" id="hudVal">NDVI 0.5963</div>
+            </div>
+          </div>
+        </div>
+
+        <h1 class="hero-title">
+          一圈又一圈：<span class="accent-word">襄阳</span>四十一年的卫星年轮
+        </h1>
+
+        <p class="hero-lead">
+          <strong>“灯光照亮的是襄阳古城与汉水，卫星光圈看见的是四十一年的叶面。”</strong>
+        </p>
+
+        <div class="ring-player" role="region" aria-label="41年年轮动画控制器">
+          <button class="play-ring-btn" id="playRingsBtn" type="button" aria-pressed="false">
+            <span id="playRingsIcon">▶</span>
+            <span id="playRingsLabel">播放 41 年年轮序幕</span>
+          </button>
+          <input class="ring-scrubber" id="ringScrubber" type="range" min="0" max="40" value="40" aria-label="按年份浏览襄阳卫星年轮" />
+          <span class="ring-caption" id="ringCaption">第 41 环 · 较起点 +8.54%</span>
+        </div>
+
+        <a class="scroll-cue" href="#sec-origin">
+          <span>向下阅读</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== 起：清透冷灰白无框画廊 · 三景卫星切片 + 双圆原理 ==================== -->
+    <section class="gallery-section" id="sec-origin">
+      <div class="container">
+        <div class="chapter-head reveal">
+          <div class="chapter-kicker">01 · 起 · FROM ORBIT TO LEAF</div>
+          <h2 class="chapter-title">从汉水卫星俯瞰出发，把一片叶子读成一个数字</h2>
+          <p class="chapter-intro">
+            离地数百公里的太阳同步轨道上，哨兵卫星掠过襄阳：汉江穿城成湾、鱼梁洲浮于江心、西南荆山连绵成海。自 1982 年起，遥感传感器一圈又一圈为这片 1.97 万平方公里的土地刻下 41 圈叶面年轮。
+          </p>
+        </div>
+
+        <!-- 无贴角胶囊的三景 Sentinel-2 襄阳卫星切片 -->
+        <div class="sat-strip-grid reveal" aria-label="湖北省襄阳市三景真实Sentinel-2无云卫星影像">
+          <figure class="sat-tile">
+            <div class="sat-tile-media">
+              <img src="assets/sat_hanjiang_zoom.jpg" alt="Sentinel-2卫星俯瞰襄阳古城、樊城与汉江鱼梁洲" loading="lazy" />
+              <div class="sat-spectral-band" aria-hidden="true"></div>
+            </div>
+            <figcaption>
+              <div class="sat-tile-meta">32.01°N, 112.14°E · Sentinel-2 汉江主城</div>
+              <h3>江湾城郭与棋盘绿田</h3>
+              <p>汉江在樊城与襄城之间绕出大弯，灰白建成区与周边农田交错，主城樊城 2022 年均 NDVI 为 0.5117。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="sat-tile">
+            <div class="sat-tile-media">
+              <img src="assets/sat_xiangyang_wide.jpg" alt="Sentinel-2卫星俯瞰湖北省襄阳市全境山河与平原" loading="lazy" />
+              <div class="sat-spectral-band" aria-hidden="true"></div>
+            </div>
+            <figcaption>
+              <div class="sat-tile-meta">1.97 万 km² · Sentinel-2 襄阳全境</div>
+              <h3>东原西山的地貌分界</h3>
+              <p>右侧为开阔的枣阳—襄州平原丘陵，左侧骤然抬升为深翠绵延的荆山山地，奠定了全市空间格局。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="sat-tile">
+            <div class="sat-tile-media">
+              <img src="assets/sat_baokang_forest.jpg" alt="Sentinel-2卫星俯瞰保康县与南漳县深翠荆山林海" loading="lazy" />
+              <div class="sat-spectral-band" aria-hidden="true"></div>
+            </div>
+            <figcaption>
+              <div class="sat-tile-meta">平均海拔 907 m · Sentinel-2 保康林海</div>
+              <h3>西南荆山的绿色脊梁</h3>
+              <p>保康与南漳群峰叠翠、林海密布，1982 年起点 NDVI 即超 0.61，2022 年双双站上 0.66 高位。</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="origin-grid reveal">
+          <div>
+            <div class="place-photo-row">
+              <div class="circular-vignette">
+                <img src="assets/city_wall.jpg" alt="襄阳古城墙与城门前景绿植实景" loading="lazy" />
+              </div>
+              <div class="place-photo-meta">
+                <h3>当古城墙遇见轨道传感器</h3>
+                <p>从海拔 83 米的樊城江岸到海拔 907 米的保康群峰，地面视角看见一砖一木，卫星视角把整座城市折叠进 272 个像元。</p>
+              </div>
+            </div>
+            <div class="prose">
+              <p>
+                人们记住家乡的变化，往往靠新修的跨江大桥、亮起来的夜景灯光，或是童年常去的山坡。但如果要把四十一年放在同一把尺子上丈量，就需要持续观测地球表面的遥感卫星。
+              </p>
+              <p>
+                1982 年，AVHRR 传感器为襄阳记录下第一个年度基准：全市 272 个 1/12°（约 8 公里）有效像元的年均归一化植被指数（NDVI）为 <strong>0.5494</strong>；同一时刻，西南深山的保康县已是 <strong>0.6227</strong>。
+              </p>
+            </div>
+          </div>
+
+          <aside aria-label="NDVI 光学原理互动图示">
+            <div class="ndvi-lab-header">
+              <h3>卫星如何把“叶面”变成数字？</h3>
+              <span class="ndvi-formula">NDVI = (NIR − Red) / (NIR + Red)</span>
+            </div>
+            <div class="ndvi-svg-box">
+              <svg id="ndviLabSvg" viewBox="0 0 420 180" width="100%" role="img" aria-label="红光吸收圆与近红外反射圆互动原理图">
+                <text x="210" y="20" text-anchor="middle" font-size="11.5" fill="#788881">拖动下方滑块，观察红光与近红外双圆如何算出植被绿度</text>
+                <circle id="labRedCircle" cx="128" cy="96" r="44" fill="#C85D37" fill-opacity="0.16" stroke="#C85D37" stroke-width="1.8" />
+                <text x="128" y="92" text-anchor="middle" font-size="12" font-weight="600" fill="#B24A27">红光反射 Red</text>
+                <text id="labRedVal" x="128" y="110" text-anchor="middle" font-size="12" fill="#4D5D56">0.11</text>
+                <circle id="labNirCircle" cx="272" cy="96" r="62" fill="#176B45" fill-opacity="0.16" stroke="#176B45" stroke-width="1.8" />
+                <text x="272" y="92" text-anchor="middle" font-size="12" font-weight="600" fill="#176B45">近红外反射 NIR</text>
+                <text id="labNirVal" x="272" y="110" text-anchor="middle" font-size="12" fill="#4D5D56">0.44</text>
+                <rect x="162" y="144" width="96" height="25" rx="12.5" fill="#131D18" />
+                <text id="labNdviText" x="210" y="161" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">NDVI ≈ 0.60</text>
+              </svg>
+            </div>
+            <div class="ndvi-slider-row">
+              <span>稀疏地表</span>
+              <input id="ndviLabSlider" type="range" min="15" max="85" value="60" aria-label="调整模拟植被冠层茂密度" />
+              <span>茂密林冠</span>
+            </div>
+            <div class="caution-note">
+              <strong>先说清边界：</strong>健康叶片吸收红光、强烈反射近红外光，NDVI 越高说明冠层越茂密；但它只度量<strong>“光学绿度”</strong>，<strong>并不直接等同于生态质量、生物多样性或生态系统健康</strong>。
+            </div>
+          </aside>
+        </div>
+
+        <div class="kpi-strip reveal" aria-label="襄阳41年NDVI核心统计指标">
+          <div class="kpi-item">
+            <div class="kpi-label">1982 · 观测起点</div>
+            <div class="kpi-value warm">0.5494</div>
+            <div class="kpi-sub">全市 272 个有效像元年度均值（约 8 km 网格）</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-label">2022 · 观测终点</div>
+            <div class="kpi-value">0.5963</div>
+            <div class="kpi-sub">41 年净增 +0.0469（累计增幅 +8.54%）</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-label">每十年线性增速</div>
+            <div class="kpi-value">+0.0136</div>
+            <div class="kpi-sub">OLS 趋势线 R² = 0.738，p &lt; 0.001</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-label">显著改善像元占比</div>
+            <div class="kpi-value">83.82%</div>
+            <div class="kpi-sub">228 / 272 像元显著变绿，4.78% 显著退化</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 承：纯白画廊段 · 41年曲线与圆形年轮 ==================== -->
+    <section class="gallery-section white-band" id="sec-curve">
+      <div class="container">
+        <div class="chapter-head reveal">
+          <div class="chapter-kicker">02 · 承 · 41-YEAR TRAJECTORY</div>
+          <h2 class="chapter-title">四十一年不是一条直线：起伏、停顿与 2006 年的跃升</h2>
+          <p class="chapter-intro">
+            只说“变绿了”太过轻飘。把 1982 至 2022 年逐年展开，你会看到 1984 年的寒湿低谷、世纪之交的平台震荡、2006 年统计显著的向上拐点，以及 2020 年触顶后的再度回落。
+          </p>
+        </div>
+
+        <div class="viz-block reveal">
+          <div class="viz-top">
+            <div class="viz-title-wrap">
+              <h3 id="tsChartTitle">襄阳市 1982—2022 年均 NDVI 演变曲线</h3>
+              <p class="viz-takeaway">
+                一句话读图：<strong>41 年间整体以 +0.001364 /年爬升</strong>，2006 年 Pettitt 突变前后呈现明显的“两阶段”台阶，且 2018 与 2022 年均出现显著回调。
+              </p>
+            </div>
+            <div class="control-group" role="group" aria-label="时间序列视图与叠加层切换">
+              <button class="seg-btn active" id="viewLineBtn" type="button">折线轨迹</button>
+              <button class="seg-btn" id="viewPolarBtn" type="button">41 年圆形年轮</button>
+              <button class="toggle-chip" id="toggleBaokang" type="button" aria-pressed="false">+ 保康县对照</button>
+              <button class="toggle-chip" id="toggleClimate" type="button" aria-pressed="false">+ 气候拟合线</button>
+            </div>
+          </div>
+
+          <div class="chart-box tall" id="tsChart" role="img" aria-label="襄阳市1982至2022年均NDVI交互图表"></div>
+          <div class="milestone-strip" id="milestoneStrip" aria-label="关键年份快捷解读"></div>
+
+          <div class="viz-caption">
+            <span>数据来源：PKU GIMMS NDVI V1.2（Task06/Task07 输出） · 纵轴单位：NDVI（无量纲） · 时间范围：1982—2022 年</span>
+            <span>统计口径：272 像元算术均值 · Theil-Sen 斜率 +0.001345 /年 · Pettitt 突变年 2006 (p = 4.26×10⁻⁶)</span>
+          </div>
+        </div>
+
+        <div class="question-band reveal">
+          <div class="q-label">THE TURNING QUESTION</div>
+          <blockquote>“襄阳在变绿，这份绿色会不会退？”</blockquote>
+          <p>
+            2020 年全市叶面站上 0.6191 的历史高点，仅两年后的 2022 年便在高温少雨（17.08℃，861.7 mm）中回落至 0.5963。更关键的是：全市均值掩盖了多少截然不同的角落？
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 转：冷灰白画廊段 · 同色标地图对比与空间差异 ==================== -->
+    <section class="gallery-section" id="sec-spatial">
+      <div class="container">
+        <div class="chapter-head reveal">
+          <div class="chapter-kicker">03 · 转 · SPATIAL CONTRAST</div>
+          <h2 class="chapter-title">光圈之内，绿色从来不是均匀铺开的</h2>
+          <p class="chapter-intro">
+            全市平均的上升像一层柔和的滤镜，抹平了高山林海与汉江主城之间的落差。以真实 Sentinel-2 襄阳山河作底图，把 1982 与 2022 两张同范围、同色标的卫星反演图叠在一起，空间分化立刻浮现。
+          </p>
+        </div>
+
+        <div class="viz-block reveal">
+          <div class="viz-top">
+            <div class="viz-title-wrap">
+              <h3>1982 vs 2022：同一把尺子下的空间变迁</h3>
+              <p class="viz-takeaway">
+                一句话读图：<strong>西南荆山（保康、南漳、谷城）常年深翠</strong>，中东平原与汉江北岸（老河口、枣阳、襄州）在 41 年里由浅苔绿明显加深；支持卷帘与圆形透视镜双模式。
+              </p>
+            </div>
+            <div class="control-group" role="group" aria-label="地图对比模式切换">
+              <button class="seg-btn active" id="modeSwipeBtn" type="button">卷帘对比</button>
+              <button class="seg-btn" id="modeLoupeBtn" type="button">圆形透视镜</button>
+            </div>
+          </div>
+
+          <div
+            class="compare-stage"
+            id="compareStage"
+            tabindex="0"
+            role="slider"
+            aria-label="1982与2022年襄阳NDVI地图对比滑块，可使用鼠标拖动或左右方向键调节"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="50"
+          >
+            <img class="compare-img" id="compareImgBase" src="assets/map_2022.png" alt="2022年襄阳市NDVI空间分布图" />
+            <img class="compare-img compare-top" id="compareImgTop" src="assets/map_1982.png" alt="1982年襄阳市NDVI空间分布图" />
+            <div class="compare-divider" id="compareDivider" aria-hidden="true"></div>
+            <div class="compare-handle" id="compareHandle" aria-hidden="true">⇄</div>
+            <div class="loupe-ring" id="loupeRing" aria-hidden="true"></div>
+          </div>
+
+          <div class="compare-bar">
+            <span class="compare-status-text" id="compareStatusText">左侧 1982 年（0.5494） · 右侧 2022 年（0.5963）</span>
+            <div class="compare-range-wrap">
+              <span id="rangeLabelLeft">2022</span>
+              <input id="compareRange" type="range" min="0" max="100" value="50" aria-label="控制对比位置或光圈水平扫描位置" />
+              <span id="rangeLabelRight">1982</span>
+            </div>
+            <div class="control-group">
+              <button class="seg-btn" data-jump="100" type="button">全看 1982</button>
+              <button class="seg-btn" data-jump="50" type="button">对半对比</button>
+              <button class="seg-btn" data-jump="0" type="button">全看 2022</button>
+            </div>
+          </div>
+
+          <div class="viz-caption">
+            <span>空间范围：110.65°E–113.22°E，31.12°N–32.75°N（EPSG:4326） · 统一色标：0.35–0.75 · 图内底图：Sentinel-2 无云影像</span>
+            <span>固定画幅与像元边界严格对齐，零像素漂移</span>
+          </div>
+        </div>
+
+        <div class="pause-quote reveal">
+          “有的地方 +0.0560（老河口市），有的地方只有 +0.0193（樊城区）。”
+          <span>同样历经四十一年，不同区县的增绿幅度相差接近三倍；高绿度山区与快速城镇化的主城区，写下了截然不同的叶面故事。</span>
+        </div>
+
+        <div class="spatial-grid reveal">
+          <div>
+            <div class="viz-top">
+              <div class="viz-title-wrap">
+                <h3>襄阳市 9 区县空间排行</h3>
+                <p class="viz-takeaway">
+                  <strong>南漳（0.6649）与保康（0.6613）领跑绿度</strong>，老河口（+0.0560）增幅居首；点击条形切换单县档案。
+                </p>
+              </div>
+              <div class="control-group" role="group" aria-label="区县排行指标切换">
+                <button class="seg-btn active" data-rank="ndvi_2022" type="button">2022 绿度</button>
+                <button class="seg-btn" data-rank="delta" type="button">41 年增量 Δ</button>
+                <button class="seg-btn" data-rank="sig_improve_pct" type="button">显著改善占比</button>
+              </div>
+            </div>
+
+            <div class="chart-box" id="countyRankChart" role="img" aria-label="襄阳市9区县NDVI交互排行图"></div>
+
+            <div class="county-spotlight" id="countySpotlight" aria-live="polite">
+              <div>
+                <h4 id="spotName">老河口市 · 中东平原丘陵</h4>
+                <p id="spotDesc">41 年净增 +0.0560 位居全市第一，93.3% 像元呈显著改善。</p>
+              </div>
+              <div class="county-mini-stats">
+                <div class="mini-stat"><strong id="spot1982">0.4798</strong><span>1982</span></div>
+                <div class="mini-stat"><strong id="spot2022">0.5358</strong><span>2022</span></div>
+                <div class="mini-stat"><strong id="spotElev">135 m</strong><span>平均海拔</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="viz-top">
+              <div class="viz-title-wrap">
+                <h3>像元级趋势显著性分类（1982—2022）</h3>
+                <p class="viz-takeaway">
+                  <strong>83.82%（228 像元）显著改善</strong>，13 个显著退化像元（4.78%）集中在樊城—襄州城乡扩张带与局部低地。
+                </p>
+              </div>
+            </div>
+
+            <img class="trend-map-img" id="trendMapImg" src="assets/map_trend.png" alt="1982至2022年襄阳市像元级NDVI趋势显著性分类图" loading="lazy" />
+            <div class="chart-box compact" id="trendDonutChart" style="height:210px;" role="img" aria-label="襄阳市像元趋势显著性分类环形比例图"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 深读（扩展）：纯白画廊段 · 气候归因与海拔耦合 ==================== -->
+    <section class="gallery-section white-band" id="sec-drivers">
+      <div class="container">
+        <div class="chapter-head reveal">
+          <div class="chapter-kicker">04 · 深读（扩展） · CLIMATE &amp; TERRAIN DRIVERS</div>
+          <h2 class="chapter-title">拨开年轮之后：气候、海拔与人类活动谁是推手？</h2>
+          <p class="chapter-intro">
+            只看见“哪里变绿”还不够。把 Task05 的地形高程与 Task07 的气候归因放进同一视野，可以拆解襄阳 41 年叶面变化背后的自然底盘与人为印记。
+          </p>
+        </div>
+
+        <div class="deep-grid reveal">
+          <div>
+            <div class="viz-top">
+              <div class="viz-title-wrap">
+                <h3 id="driverLeftTitle">变绿归因拆解：气候 vs 人类残差</h3>
+                <p class="viz-takeaway" id="driverLeftTakeaway">
+                  多元回归表明<strong>气候变化贡献 55.92%</strong>（年均温 r = +0.696），人类活动残差贡献 <strong>40.73%</strong>。
+                </p>
+              </div>
+              <div class="control-group" role="group" aria-label="驱动机制视图切换">
+                <button class="seg-btn active" data-driver="contrib" type="button">归因贡献</button>
+                <button class="seg-btn" data-driver="quadrant" type="button">持续性四象限</button>
+                <button class="seg-btn" data-driver="lag" type="button">气候滞后</button>
+              </div>
+            </div>
+            <div class="chart-box compact" id="driverChart" role="img" aria-label="气候与人类活动归因交互分析图"></div>
+            <div class="viz-caption">
+              <span>数据源：Open-Meteo 逐日聚合气候序列 + Task07 残差法与 Hurst 分析（中位数 0.891）</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="viz-top">
+              <div class="viz-title-wrap">
+                <h3>海拔托起绿度：9 区县地形—NDVI 耦合</h3>
+                <p class="viz-takeaway">
+                  9 区县平均海拔与 2022 NDVI 高度正相关（<strong>r = 0.8669，p = 0.0025</strong>），西南荆山构成绿色脊梁。
+                </p>
+              </div>
+            </div>
+            <div class="chart-box compact" id="elevChart" role="img" aria-label="襄阳市9区县平均海拔与2022年NDVI散点拟合图"></div>
+            <div class="viz-caption">
+              <span>横轴：Task05 DEM 区县平均海拔（m） · 纵轴：2022 NDVI · 气泡大小代表有效像元数</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 合：冷灰白收束结论与科学边界 ==================== -->
+    <section class="gallery-section" id="sec-closing">
+      <div class="container">
+        <div class="chapter-head reveal">
+          <div class="chapter-kicker">05 · 合 · BEYOND THE CANOPY</div>
+          <h2 class="chapter-title">叶面之外：三点收束与四道科学边界</h2>
+          <p class="chapter-intro">
+            故事走到第 41 圈年轮，我们不想急着给出“生态彻底变好”的轻率欢呼。把数据能证明的说实，把数据看不见的写清，才是对地观测叙事应有的克制。
+          </p>
+        </div>
+
+        <div class="conclusion-grid reveal">
+          <article class="conclusion-card">
+            <svg class="concl-icon" viewBox="0 0 44 44" aria-hidden="true">
+              <circle cx="22" cy="22" r="19" fill="none" stroke="var(--forest)" stroke-opacity="0.25" stroke-width="1.8" />
+              <circle cx="22" cy="22" r="12" fill="none" stroke="var(--forest)" stroke-opacity="0.6" stroke-width="1.8" />
+              <circle cx="22" cy="22" r="5" fill="var(--forest)" />
+            </svg>
+            <h3>整体在变绿</h3>
+            <p>
+              1982 至 2022 年，襄阳年均 NDVI 由 0.5494 增至 0.5963（+8.54%），83.82% 像元显著改善，2006 年突变后稳定在更高平台，Hurst 指数（0.891）显示正向趋势具较强历史延续性。
+            </p>
+          </article>
+
+          <article class="conclusion-card">
+            <svg class="concl-icon" viewBox="0 0 44 44" aria-hidden="true">
+              <circle cx="16" cy="22" r="10.5" fill="var(--forest)" fill-opacity="0.16" stroke="var(--forest)" stroke-width="1.8" />
+              <circle cx="28" cy="22" r="10.5" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-width="1.8" />
+            </svg>
+            <h3>空间不均匀</h3>
+            <p>
+              高海拔的南漳（0.6649）、保康（0.6613）远高于平原主城樊城（0.5117）；41 年增幅上，老河口（+0.0560）近乎是樊城（+0.0193）的三倍，城乡交界地带仍有 4.78% 像元显著退化。
+            </p>
+          </article>
+
+          <article class="conclusion-card">
+            <svg class="concl-icon" viewBox="0 0 44 44" aria-hidden="true">
+              <circle cx="22" cy="22" r="18" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="5 5" />
+              <circle cx="22" cy="22" r="4.5" fill="var(--accent)" />
+            </svg>
+            <h3>绿度不等于生态安全</h3>
+            <p>
+              NDVI 反映的是叶片覆盖的光学绿度，无法区分天然混交林、单一人工经济林或高强度农作物；2018 与 2022 年的快速回调也提示，暖干化波动仍会随时考验冠层韧性。
+            </p>
+          </article>
+        </div>
+
+        <div class="limits-block reveal">
+          <h3>方法、尺度与数据边界说明</h3>
+          <div class="limits-grid">
+            <div class="limit-item">
+              <strong>1. 约 8 公里像元的空间混合效应</strong>
+              PKU GIMMS NDVI 网格分辨率为 1/12°（全市 272 像元），樊城区仅覆盖 7 个像元，单个像元内常混合建成区、水体与农田，精细街区绿化变化会被平滑。
+            </div>
+            <div class="limit-item">
+              <strong>2. 跨传感器衔接与年度合成口径</strong>
+              产品在 1982–2002 年基于 AVHRR、2003–2022 年融合 MODIS，虽经一致性校正但 2003 年前后仍存在传感器过渡特征；本系列采用“≥10 有效月等权年均”自定合成规则。
+            </div>
+            <div class="limit-item">
+              <strong>3. 趋势显著性与自相关约束</strong>
+              全市折线的 OLS 线性拟合未校正一阶时间自相关，因此同步引入非参数 Theil-Sen 斜率与 Mann-Kendall 检验互证；高 Hurst 值仅反映统计记忆性，不构成确定性预测。
+            </div>
+            <div class="limit-item">
+              <strong>4. 单点气候归因的空间局限</strong>
+              Task07 气候回归采用襄阳代表点逐日聚合序列，难以完全刻画海拔 46–1819 m 的山地垂直气候梯度，且线性残差法未显式剥离 CO₂ 施肥效应与极端旱涝非线性冲击。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 尾声：回归保康林海暗夜卫星回扣 -->
+    <section class="outro-band" id="sec-outro" aria-label="尾声回扣">
+      <div class="outro-sat-bg" aria-hidden="true"></div>
+      <div class="outro-sat-veil" aria-hidden="true"></div>
+      <div class="outro-inner">
+        <svg class="outro-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2" />
+          <circle cx="60" cy="60" r="38" fill="none" stroke="#34D399" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="14 8" class="aperture-ring-orbit" style="transform-origin:60px 60px;" />
+          <circle cx="60" cy="60" r="22" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.5" />
+          <circle cx="60" cy="60" r="5.5" fill="#34D399" />
+        </svg>
+        <p class="outro-quote">“下一次光圈合拢时，卫星还会看见襄阳的绿色吗？”</p>
+        <p class="outro-sub">
+          四十一圈年轮只是过去式。答案不在卫星传感器里，而在汉水两岸每一片被留下的林地、耕地与城墙树影之间。
+        </p>
+        <a class="pill-btn" href="#sec-preface" style="color:#F2F7F4; border-color:rgba(255,255,255,0.38);">↑ 回到第一环</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 极薄贴底章节步进导航（自动随明暗切换） -->
+  <nav class="bottom-stepper" id="bottomStepper" aria-label="章节步进导航">
+    <a class="step-item active" href="#sec-preface">序·光圈</a><span class="step-arrow">→</span>
+    <a class="step-item" href="#sec-origin">起·叶面</a><span class="step-arrow">→</span>
+    <a class="step-item" href="#sec-curve">承·曲线</a><span class="step-arrow">→</span>
+    <a class="step-item" href="#sec-spatial">转·差异</a><span class="step-arrow">→</span>
+    <a class="step-item" href="#sec-drivers">深读·驱动</a><span class="step-arrow">→</span>
+    <a class="step-item" href="#sec-closing">合·追问</a>
+  </nav>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>数据来源与学术口径</h4>
+        <div>
+          • 植被指数：PKU GIMMS NDVI V1.2（AVHRR/MODIS consolidated, 1982–2022, 1/12°），
+          DOI: <a href="https://doi.org/10.5281/zenodo.8253971" target="_blank" rel="noopener">10.5281/zenodo.8253971</a>（Li et al., ESSD 2023）。<br />
+          • 卫星影像（<code>assets/sat_*.jpg</code>）：Sentinel-2 cloudless - <a href="https://s2maps.eu" target="_blank" rel="noopener">s2maps.eu</a> by EOX IT Services GmbH（Contains modified Copernicus Sentinel data，依据 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 协议使用）。<br />
+          • 气候与地形：Open-Meteo Historical API（1982–2022 襄阳代表点）；课程 DEM_CN（SRTM）与襄阳市县级行政区矢量边界（EPSG:4326）。<br />
+          • 作者与课程：Dault,Wang 时空大数据分析与应用
+        </div>
+        <div class="status-line" id="offlineBadge">● 本地离线数据已就绪</div>
+      </div>
+      <div>
+        <h4>地面实景照片版权与开源许可</h4>
+        <div>
+          • 首屏光圈照片（<code>assets/hero.jpg</code>）：<em>20260904 Han River in Xiangyang.jpg</em>，摄影 Windmemories，
+          依据 <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> 协议使用，
+          来源 <a href="https://commons.wikimedia.org/wiki/File:20260904_Han_River_in_Xiangyang.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>。<br />
+          • 第一章城墙照片（<code>assets/city_wall.jpg</code>）：<em>Xiangyang City Wall 02.jpg</em>，摄影 Fxqf，
+          依据 <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> 协议使用，
+          来源 <a href="https://commons.wikimedia.org/wiki/File:Xiangyang_City_Wall_02.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>。
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 1. 纯离线本地数据包 -->
+  <script src="data/story_data.js"></script>
+
+  <!-- 2. 主交互逻辑 -->
+  <script>
+  (function () {
+    "use strict";
+
+    var D = window.STORY_DATA;
+    if (!D) return;
+
+    var state = {
+      cbMode: false,
+      ringIndex: D.annual.years.length - 1,
+      playingRings: false,
+      ringTimer: null,
+      tsMode: "line",
+      showBaokang: false,
+      showClimate: false,
+      compareMode: "swipe",
+      swipePct: 50,
+      loupeX: 52,
+      loupeY: 48,
+      rankMetric: "ndvi_2022",
+      selectedCounty: "老河口市",
+      driverTab: "contrib",
+      charts: {}
+    };
+
+    var qs = new URLSearchParams(window.location.search);
+    if (qs.get("cb") === "1") state.cbMode = true;
+    if (qs.get("ts") === "polar") state.tsMode = "polar";
+    if (qs.get("baokang") === "1") state.showBaokang = true;
+    if (qs.get("climate") === "1") state.showClimate = true;
+    if (qs.get("compare") === "loupe") state.compareMode = "loupe";
+    if (qs.get("rank")) state.rankMetric = qs.get("rank");
+    if (qs.get("driver")) state.driverTab = qs.get("driver");
+    if (qs.get("reveal") === "all") {
+      document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("visible"); });
+    }
+
+    function palette() {
+      if (state.cbMode) {
+        return {
+          primary: "#0072B2",
+          primarySoft: "rgba(0, 114, 178, 0.14)",
+          accent: "#E69F00",
+          danger: "#D55E00",
+          river: "#2B8CBE",
+          neutral: "#94A3B8",
+          ink: "#131D18",
+          muted: "#4D5D56",
+          split: "#E6ECE9",
+          ringLow: [250, 204, 21],
+          ringHigh: [56, 189, 248]
+        };
+      }
+      return {
+        primary: "#176B45",
+        primarySoft: "rgba(23, 107, 69, 0.13)",
+        accent: "#C85D37",
+        danger: "#D95F3B",
+        river: "#237A7B",
+        neutral: "#A7B5AE",
+        ink: "#131D18",
+        muted: "#4D5D56",
+        split: "#E6ECE9",
+        ringLow: [245, 179, 92],
+        ringHigh: [52, 211, 153]
+      };
+    }
+
+    function lerpColor(c1, c2, t) {
+      t = Math.max(0, Math.min(1, t));
+      return "rgb(" +
+        Math.round(c1[0] + (c2[0] - c1[0]) * t) + "," +
+        Math.round(c1[1] + (c2[1] - c1[1]) * t) + "," +
+        Math.round(c1[2] + (c2[2] - c1[2]) * t) + ")";
+    }
+
+    /* ==================== 1. 首屏 41 年圆形年轮 SVG ==================== */
+    var ringNodes = [];
+    function buildApertureRings() {
+      var svg = document.getElementById("apertureSvg");
+      var ns = "http://www.w3.org/2000/svg";
+      svg.innerHTML = "";
+      ringNodes = [];
+
+      var p = palette();
+      var vals = D.annual.city_ndvi;
+      var years = D.annual.years;
+      var minV = 0.535, maxV = 0.622;
+
+      [172, 206, 238].forEach(function (r) {
+        var c = document.createElementNS(ns, "circle");
+        c.setAttribute("cx", "250");
+        c.setAttribute("cy", "250");
+        c.setAttribute("r", String(r));
+        c.setAttribute("fill", "none");
+        c.setAttribute("stroke", "rgba(255, 255, 255, 0.16)");
+        c.setAttribute("stroke-width", "0.9");
+        c.setAttribute("stroke-dasharray", r === 206 ? "3 6" : "none");
+        svg.appendChild(c);
+      });
+
+      var gOrbit = document.createElementNS(ns, "g");
+      gOrbit.setAttribute("class", "aperture-ring-orbit");
+      for (var i = 0; i < years.length; i++) {
+        var angle = (i / years.length) * Math.PI * 2 - Math.PI / 2;
+        var norm = (vals[i] - minV) / (maxV - minV);
+        var rInner = 174;
+        var rOuter = 186 + norm * 48;
+        var x1 = 250 + Math.cos(angle) * rInner;
+        var y1 = 250 + Math.sin(angle) * rInner;
+        var x2 = 250 + Math.cos(angle) * rOuter;
+        var y2 = 250 + Math.sin(angle) * rOuter;
+        var col = lerpColor(p.ringLow, p.ringHigh, norm);
+
+        var line = document.createElementNS(ns, "line");
+        line.setAttribute("x1", x1.toFixed(1));
+        line.setAttribute("y1", y1.toFixed(1));
+        line.setAttribute("x2", x2.toFixed(1));
+        line.setAttribute("y2", y2.toFixed(1));
+        line.setAttribute("stroke", col);
+        line.setAttribute("stroke-width", years[i] === 2006 || years[i] === 2020 ? "3.2" : "2.1");
+        line.setAttribute("stroke-linecap", "round");
+        gOrbit.appendChild(line);
+
+        var dot = document.createElementNS(ns, "circle");
+        dot.setAttribute("cx", x2.toFixed(1));
+        dot.setAttribute("cy", y2.toFixed(1));
+        dot.setAttribute("r", years[i] === 2006 || years[i] === 2020 ? "3.8" : "2.1");
+        dot.setAttribute("fill", years[i] === 2006 ? "#F59E0B" : col);
+        gOrbit.appendChild(dot);
+
+        ringNodes.push({ line: line, dot: dot, year: years[i] });
+      }
+      svg.appendChild(gOrbit);
+
+      var gDeco = document.createElementNS(ns, "g");
+      gDeco.setAttribute("class", "aperture-ring-orbit-rev");
+      var arc = document.createElementNS(ns, "circle");
+      arc.setAttribute("cx", "250");
+      arc.setAttribute("cy", "250");
+      arc.setAttribute("r", "244");
+      arc.setAttribute("fill", "none");
+      arc.setAttribute("stroke", "rgba(255, 255, 255, 0.34)");
+      arc.setAttribute("stroke-width", "1.3");
+      arc.setAttribute("stroke-dasharray", "64 118 24 80");
+      gDeco.appendChild(arc);
+      svg.appendChild(gDeco);
+
+      updateApertureFrame(state.ringIndex);
+    }
+
+    function updateApertureFrame(idx) {
+      state.ringIndex = idx;
+      var year = D.annual.years[idx];
+      var val = D.annual.city_ndvi[idx];
+      var base = D.annual.city_ndvi[0];
+      var pct = ((val - base) / base * 100).toFixed(2);
+      var sign = Number(pct) >= 0 ? "+" : "";
+
+      document.getElementById("hudYear").textContent = year + " 年";
+      document.getElementById("hudVal").textContent = "NDVI " + val.toFixed(4);
+      document.getElementById("ringScrubber").value = String(idx);
+      document.getElementById("ringCaption").textContent = "第 " + (idx + 1) + " 环 · 较起点 " + sign + pct + "%";
+
+      for (var i = 0; i < ringNodes.length; i++) {
+        var n = ringNodes[i];
+        var active = i <= idx;
+        var isCurr = i === idx;
+        n.line.setAttribute("opacity", isCurr ? "1" : active ? "0.9" : "0.2");
+        n.line.setAttribute("stroke-width", isCurr ? "4.0" : (n.year === 2006 || n.year === 2020 ? "3.2" : "2.1"));
+        n.dot.setAttribute("opacity", isCurr ? "1" : active ? "0.95" : "0.2");
+        n.dot.setAttribute("r", isCurr ? "5.0" : (n.year === 2006 || n.year === 2020 ? "3.8" : "2.1"));
+      }
+    }
+
+    function toggleRingPlayback() {
+      var btn = document.getElementById("playRingsBtn");
+      var icon = document.getElementById("playRingsIcon");
+      var label = document.getElementById("playRingsLabel");
+      if (state.playingRings) {
+        clearInterval(state.ringTimer);
+        state.playingRings = false;
+        btn.setAttribute("aria-pressed", "false");
+        icon.textContent = "▶";
+        label.textContent = "播放 41 年年轮序幕";
+        return;
+      }
+      state.playingRings = true;
+      btn.setAttribute("aria-pressed", "true");
+      icon.textContent = "❚❚";
+      label.textContent = "暂停年轮播放";
+      if (state.ringIndex >= D.annual.years.length - 1) {
+        state.ringIndex = 0;
+        updateApertureFrame(0);
+      }
+      state.ringTimer = setInterval(function () {
+        var next = state.ringIndex + 1;
+        if (next >= D.annual.years.length) { toggleRingPlayback(); return; }
+        updateApertureFrame(next);
+      }, 240);
+    }
+
+    document.getElementById("playRingsBtn").addEventListener("click", toggleRingPlayback);
+    document.getElementById("ringScrubber").addEventListener("input", function (e) {
+      if (state.playingRings) toggleRingPlayback();
+      updateApertureFrame(Number(e.target.value));
+    });
+
+    /* ==================== 2. 起：双圆 NDVI 原理实验室 ==================== */
+    function updateNdviLab(pct) {
+      var t = (pct - 15) / 70;
+      var red = +(0.26 - t * 0.19).toFixed(2);
+      var nir = +(0.28 + t * 0.28).toFixed(2);
+      var ndvi = ((nir - red) / (nir + red)).toFixed(2);
+      var p = palette();
+
+      var cRed = document.getElementById("labRedCircle");
+      var cNir = document.getElementById("labNirCircle");
+      cRed.setAttribute("r", (24 + red * 162).toFixed(1));
+      cRed.setAttribute("fill", p.accent);
+      cRed.setAttribute("stroke", p.accent);
+      cNir.setAttribute("r", (26 + nir * 90).toFixed(1));
+      cNir.setAttribute("fill", p.primary);
+      cNir.setAttribute("stroke", p.primary);
+      document.getElementById("labRedVal").textContent = red.toFixed(2);
+      document.getElementById("labNirVal").textContent = nir.toFixed(2);
+      document.getElementById("labNdviText").textContent = "NDVI ≈ " + ndvi;
+    }
+    document.getElementById("ndviLabSlider").addEventListener("input", function (e) {
+      updateNdviLab(Number(e.target.value));
+    });
+    updateNdviLab(60);
+
+    /* ==================== 3. 承：41年折线 / 圆形年轮 ECharts（清透浅底） ==================== */
+    function buildMilestones() {
+      var strip = document.getElementById("milestoneStrip");
+      strip.innerHTML = "";
+      D.milestones.forEach(function (m) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mile-btn" + (m.year === 2006 ? " active" : "");
+        btn.innerHTML =
+          '<div class="mile-year">' + m.year + ' · ' + m.ndvi.toFixed(4) + '</div>' +
+          '<div class="mile-tag">' + m.label + '</div>' +
+          '<div class="mile-note">' + m.note + '</div>';
+        btn.addEventListener("click", function () {
+          strip.querySelectorAll(".mile-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          var yIdx = D.annual.years.indexOf(m.year);
+          if (state.charts.ts && yIdx >= 0) {
+            state.charts.ts.dispatchAction({ type: "showTip", seriesIndex: 0, dataIndex: yIdx });
+          }
+          updateApertureFrame(yIdx >= 0 ? yIdx : 40);
+        });
+        strip.appendChild(btn);
+      });
+    }
+    buildMilestones();
+
+    function renderTsChart() {
+      if (!window.echarts) return;
+      var el = document.getElementById("tsChart");
+      var chart = state.charts.ts || window.echarts.init(el);
+      state.charts.ts = chart;
+      var p = palette();
+      var isMobile = window.innerWidth < 600;
+
+      if (state.tsMode === "polar") {
+        document.getElementById("tsChartTitle").textContent = "襄阳市 1982—2022 四十一年圆形年轮极坐标图";
+        var polarSeries = [
+          {
+            name: "襄阳全市 NDVI",
+            type: "line",
+            coordinateSystem: "polar",
+            smooth: 0.15,
+            symbol: "circle",
+            symbolSize: function (val, params) {
+              var yr = D.annual.years[params.dataIndex];
+              return yr === 1982 || yr === 2006 || yr === 2020 || yr === 2022 ? 8 : 4;
+            },
+            lineStyle: { width: 2.6, color: p.primary },
+            itemStyle: { color: function (params) { return D.annual.years[params.dataIndex] === 2006 ? p.accent : p.primary; } },
+            areaStyle: { color: p.primarySoft },
+            data: D.annual.city_ndvi
+          },
+          {
+            name: "线性趋势基准",
+            type: "line",
+            coordinateSystem: "polar",
+            symbol: "none",
+            itemStyle: { color: p.accent },
+            lineStyle: { width: 1.8, type: "dashed", color: p.accent },
+            data: D.annual.linear_trend
+          }
+        ];
+        if (state.showBaokang) {
+          polarSeries.push({
+            name: "保康县（山区）",
+            type: "line",
+            coordinateSystem: "polar",
+            symbol: "none",
+            itemStyle: { color: p.river },
+            lineStyle: { width: 2.0, color: p.river },
+            data: D.annual.baokang_ndvi
+          });
+        }
+        chart.setOption({
+          animationDuration: 650,
+          tooltip: { trigger: "axis", backgroundColor: "rgba(19,29,24,0.92)", borderColor: p.primary, textStyle: { color: "#fff", fontSize: 12.5 } },
+          legend: { top: 4, textStyle: { color: p.muted, fontSize: 12 } },
+          polar: { center: ["50%", "55%"], radius: isMobile ? "65%" : "72%" },
+          angleAxis: {
+            type: "category",
+            data: D.annual.years.map(String),
+            startAngle: 90,
+            axisLine: { lineStyle: { color: "#D3DDD8" } },
+            axisLabel: {
+              color: p.muted,
+              fontSize: 11,
+              margin: 12,
+              formatter: function (val) { return val === "1982" ? "1982 → 2022" : val; },
+              interval: function (idx, val) { return val === "1982" || Number(val) % 5 === 0; }
+            }
+          },
+          radiusAxis: {
+            min: 0.50,
+            max: state.showBaokang ? 0.70 : 0.64,
+            splitLine: { lineStyle: { color: p.split } },
+            axisLabel: { color: "#788881", fontSize: 10.5 }
+          },
+          series: polarSeries
+        }, true);
+        return;
+      }
+
+      document.getElementById("tsChartTitle").textContent = "襄阳市 1982—2022 年均 NDVI 演变曲线";
+      var series = [
+        {
+          name: "襄阳全市年均 NDVI",
+          type: "line",
+          smooth: 0.18,
+          data: D.annual.city_ndvi,
+          symbol: "circle",
+          symbolSize: function (val, params) {
+            var yr = D.annual.years[params.dataIndex];
+            return yr === 1982 || yr === 1984 || yr === 2006 || yr === 2020 || yr === 2022 ? 8 : 4.5;
+          },
+          lineStyle: { width: 2.8, color: p.primary },
+          itemStyle: { color: p.primary, borderColor: "#FFFFFF", borderWidth: 1.5 },
+          areaStyle: {
+            color: new window.echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: p.primarySoft },
+              { offset: 1, color: "rgba(255, 255, 255, 0.01)" }
+            ])
+          },
+          markPoint: {
+            symbolSize: 44,
+            label: { fontSize: 10.5, fontWeight: "bold", color: "#fff" },
+            data: [
+              { coord: ["1982", 0.5494], value: "起点", itemStyle: { color: "#131D18" } },
+              { coord: ["1984", 0.5384], value: "低谷", itemStyle: { color: p.danger }, symbolRotate: 180, label: { offset: [0, 3] } },
+              { coord: ["2020", 0.6191], value: "峰值", itemStyle: { color: p.primary } },
+              { coord: ["2022", 0.5963], value: "终点", itemStyle: { color: p.accent } }
+            ]
+          },
+          markLine: {
+            silent: true,
+            symbol: ["none", "none"],
+            data: [
+              {
+                xAxis: "2006",
+                lineStyle: { color: p.accent, width: 1.6, type: "dashed" },
+                label: { formatter: "2006 突变点", color: p.accent, fontWeight: "bold", fontSize: 11.5, position: "insideEndTop" }
+              },
+              {
+                xAxis: "2003",
+                lineStyle: { color: "#9AA9A2", width: 1.1, type: "dotted" },
+                label: { formatter: "2003 传感器衔接", color: "#788881", fontSize: 10.5, position: "insideEndTop", distance: [0, 8] }
+              }
+            ]
+          }
+        },
+        {
+          name: "OLS 线性趋势 (+0.00136/年)",
+          type: "line",
+          data: D.annual.linear_trend,
+          symbol: "none",
+          itemStyle: { color: p.accent },
+          lineStyle: { width: 1.9, type: "dashed", color: p.accent }
+        }
+      ];
+
+      if (state.showBaokang) {
+        series.push({
+          name: "保康县（西南高山）",
+          type: "line",
+          smooth: 0.18,
+          data: D.annual.baokang_ndvi,
+          symbol: "none",
+          itemStyle: { color: p.river },
+          lineStyle: { width: 2.2, color: p.river }
+        });
+      }
+      if (state.showClimate) {
+        series.push({
+          name: "气候模型拟合 NDVI",
+          type: "line",
+          smooth: 0.15,
+          data: D.annual.climate_pred,
+          symbol: "none",
+          itemStyle: { color: "#B8862D" },
+          lineStyle: { width: 1.8, type: "dotted", color: "#B8862D" }
+        });
+      }
+
+      chart.setOption({
+        animationDuration: 650,
+        tooltip: {
+          trigger: "axis",
+          backgroundColor: "rgba(19, 29, 24, 0.92)",
+          borderColor: p.primary,
+          textStyle: { color: "#fff", fontSize: 12.5 },
+          formatter: function (params) {
+            if (!params || !params.length) return "";
+            var idx = params[0].dataIndex;
+            var yr = D.annual.years[idx];
+            var lines = ["<b>" + yr + " 年</b>（均温 " + D.annual.temp_c[idx] + "℃，降水 " + D.annual.precip_mm[idx] + " mm）"];
+            params.forEach(function (it) {
+              lines.push(it.marker + " " + it.seriesName + "：<b>" + Number(it.value).toFixed(4) + "</b>");
+            });
+            return lines.join("<br/>");
+          }
+        },
+        legend: { top: 2, left: "center", textStyle: { color: p.muted, fontSize: 12 } },
+        grid: { top: isMobile ? 54 : 46, left: isMobile ? 46 : 54, right: isMobile ? 16 : 24, bottom: 34 },
+        xAxis: {
+          type: "category",
+          data: D.annual.years.map(String),
+          axisLine: { lineStyle: { color: "#CFD9D4" } },
+          axisLabel: { color: p.muted, fontSize: 11.5 }
+        },
+        yAxis: {
+          type: "value",
+          name: "NDVI",
+          nameTextStyle: { color: "#788881", fontSize: 11.5 },
+          min: 0.52,
+          max: state.showBaokang ? 0.70 : 0.64,
+          splitLine: { lineStyle: { color: p.split } },
+          axisLabel: { color: p.muted, fontSize: 11.5, formatter: function (v) { return v.toFixed(2); } }
+        },
+        series: series
+      }, true);
+    }
+
+    document.getElementById("viewLineBtn").addEventListener("click", function () {
+      state.tsMode = "line"; this.classList.add("active"); document.getElementById("viewPolarBtn").classList.remove("active"); renderTsChart();
+    });
+    document.getElementById("viewPolarBtn").addEventListener("click", function () {
+      state.tsMode = "polar"; this.classList.add("active"); document.getElementById("viewLineBtn").classList.remove("active"); renderTsChart();
+    });
+    document.getElementById("toggleBaokang").addEventListener("click", function () {
+      state.showBaokang = !state.showBaokang; this.classList.toggle("active", state.showBaokang); this.setAttribute("aria-pressed", String(state.showBaokang)); renderTsChart();
+    });
+    document.getElementById("toggleClimate").addEventListener("click", function () {
+      state.showClimate = !state.showClimate; this.classList.toggle("active", state.showClimate); this.setAttribute("aria-pressed", String(state.showClimate)); renderTsChart();
+    });
+
+    /* ==================== 4. 转：零悬浮角标地图对比 ==================== */
+    var compareStage = document.getElementById("compareStage");
+    var imgBase = document.getElementById("compareImgBase");
+    var imgTop = document.getElementById("compareImgTop");
+    var divider = document.getElementById("compareDivider");
+    var handle = document.getElementById("compareHandle");
+    var loupeRing = document.getElementById("loupeRing");
+    var compareRange = document.getElementById("compareRange");
+
+    function refreshMapSources() {
+      var suf = state.cbMode ? "_cb" : "";
+      var src1982 = "assets/map_1982" + suf + ".png";
+      var src2022 = "assets/map_2022" + suf + ".png";
+      var srcTrend = "assets/map_trend" + suf + ".png";
+      if (state.compareMode === "swipe") {
+        imgBase.src = src2022;
+        imgTop.src = src1982;
+      } else {
+        imgBase.src = src1982;
+        imgTop.src = src2022;
+      }
+      document.getElementById("trendMapImg").src = srcTrend;
+    }
+
+    function applyCompareVisual() {
+      compareStage.classList.toggle("loupe-mode", state.compareMode === "loupe");
+      document.getElementById("modeSwipeBtn").classList.toggle("active", state.compareMode === "swipe");
+      document.getElementById("modeLoupeBtn").classList.toggle("active", state.compareMode === "loupe");
+
+      if (state.compareMode === "swipe") {
+        var pct = Math.max(0, Math.min(100, state.swipePct));
+        imgTop.style.clipPath = "inset(0 " + (100 - pct) + "% 0 0)";
+        divider.style.left = pct + "%";
+        handle.style.left = pct + "%";
+        compareRange.value = String(Math.round(pct));
+        compareStage.setAttribute("aria-valuenow", String(Math.round(pct)));
+        document.getElementById("compareStatusText").textContent = "卷帘模式 · 左侧 1982 年（0.5494） / 右侧 2022 年（0.5963）";
+        document.getElementById("rangeLabelLeft").textContent = "2022";
+        document.getElementById("rangeLabelRight").textContent = "1982";
+      } else {
+        var rPx = window.innerWidth < 600 ? 75 : 120;
+        imgTop.style.clipPath = "circle(" + rPx + "px at " + state.loupeX + "% " + state.loupeY + "%)";
+        loupeRing.style.left = state.loupeX + "%";
+        loupeRing.style.top = state.loupeY + "%";
+        compareRange.value = String(Math.round(state.loupeX));
+        compareStage.setAttribute("aria-valuenow", String(Math.round(state.loupeX)));
+        document.getElementById("compareStatusText").textContent = "圆形透视镜 · 底图 1982 年 / 圆内透视 2022 年";
+        document.getElementById("rangeLabelLeft").textContent = "左移";
+        document.getElementById("rangeLabelRight").textContent = "右移";
+      }
+    }
+
+    function updateCompareFromPointer(clientX, clientY) {
+      var rect = compareStage.getBoundingClientRect();
+      var xPct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+      var yPct = Math.max(10, Math.min(88, ((clientY - rect.top) / rect.height) * 100));
+      if (state.compareMode === "swipe") state.swipePct = xPct;
+      else { state.loupeX = xPct; state.loupeY = yPct; }
+      applyCompareVisual();
+    }
+
+    var draggingCompare = false;
+    compareStage.addEventListener("pointerdown", function (e) {
+      draggingCompare = true; compareStage.setPointerCapture(e.pointerId); updateCompareFromPointer(e.clientX, e.clientY);
+    });
+    compareStage.addEventListener("pointermove", function (e) {
+      if (draggingCompare || (state.compareMode === "loupe" && e.pointerType === "mouse")) updateCompareFromPointer(e.clientX, e.clientY);
+    });
+    compareStage.addEventListener("pointerup", function () { draggingCompare = false; });
+    compareStage.addEventListener("pointercancel", function () { draggingCompare = false; });
+    compareStage.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        var step = e.key === "ArrowLeft" ? -4 : 4;
+        if (state.compareMode === "swipe") state.swipePct = Math.max(0, Math.min(100, state.swipePct + step));
+        else state.loupeX = Math.max(8, Math.min(92, state.loupeX + step));
+        applyCompareVisual();
+      }
+    });
+    compareRange.addEventListener("input", function (e) {
+      var v = Number(e.target.value);
+      if (state.compareMode === "swipe") state.swipePct = v;
+      else state.loupeX = Math.max(8, Math.min(92, v));
+      applyCompareVisual();
+    });
+    document.getElementById("modeSwipeBtn").addEventListener("click", function () { state.compareMode = "swipe"; refreshMapSources(); applyCompareVisual(); });
+    document.getElementById("modeLoupeBtn").addEventListener("click", function () { state.compareMode = "loupe"; refreshMapSources(); applyCompareVisual(); });
+    document.querySelectorAll("[data-jump]").forEach(function (btn) {
+      btn.addEventListener("click", function () { state.compareMode = "swipe"; state.swipePct = Number(btn.getAttribute("data-jump")); refreshMapSources(); applyCompareVisual(); });
+    });
+
+    /* ==================== 5. 转：9区县排行与趋势显著性环形图 ==================== */
+    function updateCountySpotlight(name) {
+      var c = D.counties.find(function (x) { return x.name === name; }) || D.counties[0];
+      state.selectedCounty = c.name;
+      document.getElementById("spotName").textContent = c.name + " · " + c.zone;
+      document.getElementById("spotDesc").textContent =
+        "41 年变化 " + (c.delta >= 0 ? "+" : "") + c.delta.toFixed(4) +
+        "，显著改善像元占比 " + c.sig_improve_pct.toFixed(1) + "%（" + c.pixels + " 个有效像元），41 年均值 " + c.mean_41y.toFixed(4) + "。";
+      document.getElementById("spot1982").textContent = c.ndvi_1982.toFixed(4);
+      document.getElementById("spot2022").textContent = c.ndvi_2022.toFixed(4);
+      document.getElementById("spotElev").textContent = Math.round(c.elev_mean_m) + " m";
+    }
+
+    function renderCountyRankChart() {
+      if (!window.echarts) return;
+      var el = document.getElementById("countyRankChart");
+      var chart = state.charts.rank || window.echarts.init(el);
+      state.charts.rank = chart;
+      var p = palette();
+
+      var metric = state.rankMetric;
+      var sorted = D.counties.slice().sort(function (a, b) { return a[metric] - b[metric]; });
+      var labelMap = {
+        ndvi_2022: { name: "2022 年均 NDVI", fmt: function (v) { return v.toFixed(4); }, min: 0.45, max: 0.70 },
+        delta: { name: "41 年净增 ΔNDVI", fmt: function (v) { return "+" + v.toFixed(4); }, min: 0, max: 0.065 },
+        sig_improve_pct: { name: "显著改善像元占比 (%)", fmt: function (v) { return v.toFixed(1) + "%"; }, min: 50, max: 100 }
+      }[metric];
+
+      chart.setOption({
+        animationDuration: 550,
+        tooltip: {
+          trigger: "axis",
+          axisPointer: { type: "shadow" },
+          backgroundColor: "rgba(19, 29, 24, 0.92)",
+          textStyle: { color: "#fff", fontSize: 12.5 },
+          formatter: function (params) {
+            var c = sorted[params[0].dataIndex];
+            return "<b>" + c.name + "</b>（" + c.zone + "）<br/>1982 → 2022：" + c.ndvi_1982.toFixed(4) + " → <b>" + c.ndvi_2022.toFixed(4) + "</b><br/>41 年变化：<b>+" + c.delta.toFixed(4) + "</b><br/>显著改善：" + c.sig_improve_pct.toFixed(1) + "% · 平均海拔 " + Math.round(c.elev_mean_m) + " m";
+          }
+        },
+        grid: { top: 14, left: 66, right: 62, bottom: 26 },
+        xAxis: { type: "value", min: labelMap.min, max: labelMap.max, splitLine: { lineStyle: { color: p.split } }, axisLabel: { color: p.muted, fontSize: 11 } },
+        yAxis: { type: "category", data: sorted.map(function (c) { return c.name; }), axisLine: { lineStyle: { color: "#CFD9D4" } }, axisLabel: { color: p.ink, fontSize: 12.5 } },
+        series: [{
+          name: labelMap.name,
+          type: "bar",
+          barWidth: 19,
+          data: sorted.map(function (c) {
+            var isHighlight = c.name === state.selectedCounty;
+            var baseCol = c.zone === "西南荆山山地" ? p.primary : (c.zone === "汉江主城核心" ? p.accent : p.river);
+            return { value: c[metric], itemStyle: { color: isHighlight ? "#131D18" : baseCol, borderRadius: [0, 6, 6, 0] } };
+          }),
+          label: { show: true, position: "right", color: p.ink, fontSize: 11.5, fontWeight: 600, formatter: function (params) { return labelMap.fmt(params.value); } }
+        }]
+      }, true);
+
+      chart.off("click");
+      chart.on("click", function (params) {
+        var c = sorted[params.dataIndex];
+        if (c) { updateCountySpotlight(c.name); renderCountyRankChart(); }
+      });
+    }
+
+    document.querySelectorAll("[data-rank]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.rankMetric = btn.getAttribute("data-rank");
+        document.querySelectorAll("[data-rank]").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        renderCountyRankChart();
+      });
+    });
+
+    function renderTrendDonutChart() {
+      if (!window.echarts) return;
+      var el = document.getElementById("trendDonutChart");
+      var chart = state.charts.donut || window.echarts.init(el);
+      state.charts.donut = chart;
+      var p = palette();
+
+      chart.setOption({
+        animationDuration: 600,
+        tooltip: { trigger: "item", backgroundColor: "rgba(19,29,24,0.92)", textStyle: { color: "#fff" }, formatter: "{b}<br/>像元数：{c} 个（占比 {d}%）" },
+        legend: { orient: "vertical", right: 6, top: "center", textStyle: { color: p.muted, fontSize: 12 } },
+        series: [{
+          type: "pie",
+          radius: ["54%", "76%"],
+          center: ["30%", "50%"],
+          itemStyle: { borderRadius: 5, borderColor: "#F6F8F7", borderWidth: 2 },
+          label: {
+            show: true,
+            position: "center",
+            formatter: "{big|83.8%}\n{sub|显著改善}",
+            rich: {
+              big: { fontSize: 21, fontWeight: 700, color: p.primary, lineHeight: 26 },
+              sub: { fontSize: 11.5, color: p.muted }
+            }
+          },
+          data: [
+            { value: 228, name: "显著改善 (228)", itemStyle: { color: p.primary } },
+            { value: 31, name: "变化不显著 (31)", itemStyle: { color: p.neutral } },
+            { value: 13, name: "显著退化 (13)", itemStyle: { color: p.danger } }
+          ]
+        }]
+      }, true);
+    }
+
+    /* ==================== 6. 深读：归因与海拔耦合 ==================== */
+    function renderDriverChart() {
+      if (!window.echarts) return;
+      var el = document.getElementById("driverChart");
+      var chart = state.charts.driver || window.echarts.init(el);
+      state.charts.driver = chart;
+      var p = palette();
+      var titleEl = document.getElementById("driverLeftTitle");
+      var takeEl = document.getElementById("driverLeftTakeaway");
+
+      if (state.driverTab === "contrib") {
+        titleEl.textContent = "变绿归因拆解：气候 vs 人类残差";
+        takeEl.innerHTML = "多元回归表明<strong>气候变化贡献 55.92%</strong>（年均温 r = +0.696），人类活动残差贡献 <strong>40.73%</strong>。";
+        chart.setOption({
+          tooltip: { trigger: "item", backgroundColor: "rgba(19,29,24,0.92)", textStyle: { color: "#fff" }, formatter: "{b}：{c}%" },
+          legend: { bottom: 0, textStyle: { color: p.muted, fontSize: 12 } },
+          series: [{
+            type: "pie",
+            radius: ["42%", "64%"],
+            center: ["50%", "44%"],
+            itemStyle: { borderRadius: 6, borderColor: "#FFFFFF", borderWidth: 3 },
+            label: { formatter: "{b}\n{c}%", color: p.ink, fontSize: 11.8 },
+            data: [
+              { value: D.kpis.climate_contrib_pct, name: "气候变化", itemStyle: { color: p.accent } },
+              { value: D.kpis.human_contrib_pct, name: "人类残差", itemStyle: { color: p.primary } },
+              { value: D.kpis.unexplained_pct, name: "未解释项", itemStyle: { color: p.neutral } }
+            ]
+          }]
+        }, true);
+      } else if (state.driverTab === "quadrant") {
+        titleEl.textContent = "趋势持续性四象限（Hurst 中位数 0.891）";
+        takeEl.innerHTML = "<strong>244 个像元（89.71%）落在“持续改善”象限</strong>，23 个像元（8.46%）落入“持续退化”象限。";
+        chart.setOption({
+          tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+          grid: { top: 20, left: 86, right: 52, bottom: 26 },
+          xAxis: { type: "value", max: 272, splitLine: { lineStyle: { color: p.split } }, axisLabel: { color: p.muted } },
+          yAxis: { type: "category", data: ["由退转增", "未来转弱", "持续退化", "持续改善"], axisLabel: { color: p.ink, fontSize: 12 } },
+          series: [{
+            type: "bar",
+            barWidth: 20,
+            data: [
+              { value: 0, itemStyle: { color: p.river } },
+              { value: 5, itemStyle: { color: p.neutral } },
+              { value: 23, itemStyle: { color: p.danger } },
+              { value: 244, itemStyle: { color: p.primary } }
+            ],
+            itemStyle: { borderRadius: [0, 6, 6, 0] },
+            label: { show: true, position: "right", formatter: "{c} 像元", color: p.ink, fontSize: 11.5 }
+          }]
+        }, true);
+      } else {
+        titleEl.textContent = "气候因子 0—3 年滞后相关系数";
+        takeEl.innerHTML = "<strong>当年气温与 NDVI 显著正相关（r = +0.696）</strong>，降水负相关在滞后 3 年时最明显。";
+        chart.setOption({
+          tooltip: { trigger: "axis" },
+          legend: { top: 4, textStyle: { color: p.muted, fontSize: 12 } },
+          grid: { top: 38, left: 48, right: 20, bottom: 32 },
+          xAxis: { type: "category", data: D.lag_corr.map(function (x) { return "滞后 " + x.lag_year + " 年"; }), axisLabel: { color: p.muted } },
+          yAxis: { type: "value", min: -0.75, max: 0.85, splitLine: { lineStyle: { color: p.split } }, axisLabel: { color: p.muted } },
+          series: [
+            { name: "年均温 r", type: "bar", barWidth: 20, data: D.lag_corr.map(function (x) { return Number(x.temperature_r.toFixed(3)); }), itemStyle: { color: p.accent, borderRadius: [5, 5, 0, 0] } },
+            { name: "年总降水 r", type: "bar", barWidth: 20, data: D.lag_corr.map(function (x) { return Number(x.precipitation_r.toFixed(3)); }), itemStyle: { color: p.river, borderRadius: [0, 0, 5, 5] } }
+          ]
+        }, true);
+      }
+    }
+
+    document.querySelectorAll("[data-driver]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.driverTab = btn.getAttribute("data-driver");
+        document.querySelectorAll("[data-driver]").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        renderDriverChart();
+      });
+    });
+
+    function renderElevChart() {
+      if (!window.echarts) return;
+      var el = document.getElementById("elevChart");
+      var chart = state.charts.elev || window.echarts.init(el);
+      state.charts.elev = chart;
+      var p = palette();
+
+      var xs = D.counties.map(function (c) { return c.elev_mean_m; });
+      var ys = D.counties.map(function (c) { return c.ndvi_2022; });
+      var mx = xs.reduce(function (a, b) { return a + b; }, 0) / xs.length;
+      var my = ys.reduce(function (a, b) { return a + b; }, 0) / ys.length;
+      var num = 0, den = 0;
+      for (var i = 0; i < xs.length; i++) { num += (xs[i] - mx) * (ys[i] - my); den += (xs[i] - mx) * (xs[i] - mx); }
+      var k = num / den, b = my - k * mx;
+
+      chart.setOption({
+        animationDuration: 650,
+        tooltip: {
+          backgroundColor: "rgba(19, 29, 24, 0.92)",
+          textStyle: { color: "#fff", fontSize: 12.5 },
+          formatter: function (params) {
+            if (!params.data || !params.data.county) return "";
+            var c = params.data.county;
+            return "<b>" + c.name + "</b>（" + c.zone + "）<br/>平均海拔：<b>" + Math.round(c.elev_mean_m) + " m</b><br/>2022 NDVI：<b>" + c.ndvi_2022.toFixed(4) + "</b><br/>有效像元：" + c.pixels + " 个";
+          }
+        },
+        grid: { top: 40, left: 56, right: 26, bottom: 44 },
+        xAxis: { type: "value", name: "平均海拔 (m)", nameLocation: "middle", nameGap: 26, nameTextStyle: { color: p.muted, fontSize: 11.5 }, min: 0, max: 1000, splitLine: { lineStyle: { color: p.split } }, axisLabel: { color: p.muted, fontSize: 11 } },
+        yAxis: { type: "value", name: "2022 NDVI", nameGap: 12, nameTextStyle: { color: p.muted, fontSize: 11.5 }, min: 0.49, max: 0.69, splitLine: { lineStyle: { color: p.split } }, axisLabel: { color: p.muted, fontSize: 11 } },
+        series: [
+          { name: "线性趋势", type: "line", symbol: "none", silent: true, lineStyle: { color: p.accent, type: "dashed", width: 1.8 }, data: [[50, +(k * 50 + b).toFixed(4)], [940, +(k * 940 + b).toFixed(4)]] },
+          {
+            name: "区县耦合点",
+            type: "scatter",
+            symbolSize: function (val) { return Math.max(15, Math.sqrt(val[2]) * 4.5); },
+            data: D.counties.map(function (c) {
+              var col = c.zone === "西南荆山山地" ? p.primary : (c.zone === "汉江主城核心" ? p.accent : p.river);
+              var pos = (c.name === "樊城区" || c.name === "枣阳市") ? "right" : "top";
+              return { value: [c.elev_mean_m, c.ndvi_2022, c.pixels], county: c, itemStyle: { color: col, opacity: 0.88, borderColor: "#FFFFFF", borderWidth: 1.5 }, label: { position: pos } };
+            }),
+            label: {
+              show: true,
+              color: p.ink,
+              fontSize: 11,
+              formatter: function (params) {
+                var n = params.data.county.name;
+                return (n === "保康县" || n === "南漳县" || n === "谷城县" || n === "樊城区" || n === "枣阳市") ? n : "";
+              }
+            }
+          }
+        ]
+      }, true);
+    }
+
+    /* ==================== 7. 色觉友好切换与明暗导航自适应 ==================== */
+    function syncColorblindUI() {
+      document.body.classList.toggle("cb-mode", state.cbMode);
+      var btn = document.getElementById("cbToggle");
+      btn.setAttribute("aria-pressed", String(state.cbMode));
+      btn.querySelector("span").textContent = state.cbMode ? "色觉友好 · 开" : "色觉友好";
+      buildApertureRings();
+      updateNdviLab(Number(document.getElementById("ndviLabSlider").value));
+      refreshMapSources();
+      applyCompareVisual();
+      if (window.echarts) {
+        renderTsChart();
+        renderCountyRankChart();
+        renderTrendDonutChart();
+        renderDriverChart();
+        renderElevChart();
+      }
+    }
+    document.getElementById("cbToggle").addEventListener("click", function () {
+      state.cbMode = !state.cbMode;
+      syncColorblindUI();
+    });
+
+    var nav = document.getElementById("topNav");
+    var stepper = document.getElementById("bottomStepper");
+    var heroEl = document.getElementById("sec-preface");
+    var outroEl = document.getElementById("sec-outro");
+    var progressBar = document.getElementById("progressBar");
+    var secIds = ["sec-preface", "sec-origin", "sec-curve", "sec-spatial", "sec-drivers", "sec-closing"];
+
+    function onScroll() {
+      var st = window.scrollY || document.documentElement.scrollTop;
+      var dh = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = dh > 0 ? Math.min(100, Math.max(0, (st / dh) * 100)) : 0;
+      progressBar.style.width = pct.toFixed(1) + "%";
+
+      var inDarkTop = heroEl.getBoundingClientRect().bottom > 70;
+      var inDarkBottom = outroEl && outroEl.getBoundingClientRect().top < window.innerHeight - 60;
+      nav.classList.toggle("light", !inDarkTop);
+      if (stepper) stepper.classList.toggle("light", !inDarkTop && !inDarkBottom);
+
+      var curr = "sec-preface";
+      for (var i = 0; i < secIds.length; i++) {
+        var el = document.getElementById(secIds[i]);
+        if (el && el.getBoundingClientRect().top <= 150) curr = secIds[i];
+      }
+      document.querySelectorAll("#navLinks a, #bottomStepper a").forEach(function (a) {
+        a.classList.toggle("active", a.getAttribute("href") === "#" + curr);
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    if ("IntersectionObserver" in window && qs.get("reveal") !== "all") {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (ent) {
+          if (ent.isIntersecting) { ent.target.classList.add("visible"); io.unobserve(ent.target); }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+      document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+    } else {
+      document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("visible"); });
+    }
+
+    window.addEventListener("resize", function () {
+      applyCompareVisual();
+      Object.keys(state.charts).forEach(function (k) { if (state.charts[k]) state.charts[k].resize(); });
+    });
+
+    window.initStoryPage = function () {
+      var badge = document.getElementById("offlineBadge");
+      if (badge) badge.textContent = "● 数据就绪 · 图表引擎：" + (window.__ECHARTS_SOURCE__ || "本地离线兜底");
+      if (state.tsMode === "polar") {
+        document.getElementById("viewPolarBtn").classList.add("active");
+        document.getElementById("viewLineBtn").classList.remove("active");
+      }
+      if (state.showBaokang) {
+        var bBtn = document.getElementById("toggleBaokang");
+        bBtn.classList.add("active"); bBtn.setAttribute("aria-pressed", "true");
+      }
+      if (state.showClimate) {
+        var cBtn = document.getElementById("toggleClimate");
+        cBtn.classList.add("active"); cBtn.setAttribute("aria-pressed", "true");
+      }
+      document.querySelectorAll("[data-rank]").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-rank") === state.rankMetric);
+      });
+      document.querySelectorAll("[data-driver]").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-driver") === state.driverTab);
+      });
+      updateCountySpotlight(state.selectedCounty);
+      syncColorblindUI();
+      var targetSec = qs.get("section");
+      if (targetSec) {
+        var targetEl = document.getElementById(targetSec);
+        if (targetEl) {
+          var offsetY = Number(qs.get("offset") || 0);
+          var rectTop = targetEl.getBoundingClientRect().top + window.scrollY - 62 + offsetY;
+          window.scrollTo({ top: Math.max(0, rectTop), behavior: "instant" });
+          onScroll();
+        }
+      }
+      setTimeout(function () {
+        document.documentElement.setAttribute("data-scroll-width", String(document.documentElement.scrollWidth));
+        document.documentElement.setAttribute("data-client-width", String(document.documentElement.clientWidth));
+        document.documentElement.setAttribute("data-echarts-source", window.__ECHARTS_SOURCE__ || "");
+        document.documentElement.setAttribute("data-chart-count", String(Object.keys(state.charts).length));
+      }, 250);
+    };
+
+    updateCountySpotlight(state.selectedCounty);
+    buildApertureRings();
+    refreshMapSources();
+    applyCompareVisual();
+    if (window.echarts) window.initStoryPage();
+  })();
+  </script>
+
+  <!-- 3. 图表引擎 CDN + 本地离线兜底双重加载机制 -->
+  <script>
+  (function loadEChartsWithFallback() {
+    var booted = false;
+    function finish(srcLabel) {
+      if (booted || !window.echarts) return;
+      booted = true;
+      window.__ECHARTS_SOURCE__ = srcLabel;
+      if (typeof window.initStoryPage === "function") window.initStoryPage();
+    }
+    function loadLocal() {
+      if (booted) return;
+      var local = document.createElement("script");
+      local.src = "assets/vendor/echarts.min.js";
+      local.onload = function () { finish("本地离线兜底 (assets/vendor/echarts.min.js)"); };
+      document.head.appendChild(local);
+    }
+    if (navigator.onLine === false) { loadLocal(); return; }
+    var timer = setTimeout(loadLocal, 900);
+    var cdn = document.createElement("script");
+    cdn.src = "https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js";
+    cdn.async = true;
+    cdn.onload = function () { clearTimeout(timer); finish("CDN (jsDelivr) + 本地已备兜底"); };
+    cdn.onerror = function () { clearTimeout(timer); loadLocal(); };
+    document.head.appendChild(cdn);
+  })();
+  </script>
+</body>
+</html>
